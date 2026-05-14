@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Gráfico de Linhas</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:Arial, sans-serif;
+    }
+
+    body{
+        background:#111827;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+        color:white;
+    }
+
+    .card{
+        width:800px;
+        background:#1f2937;
+        padding:25px;
+        border-radius:20px;
+        box-shadow:0 10px 30px rgba(0,0,0,0.4);
+    }
+
+    .title{
+        font-size:28px;
+        margin-bottom:20px;
+        font-weight:bold;
+    }
+
+    canvas{
+        width:100%;
+        height:400px;
+        background:#111827;
+        border-radius:15px;
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <div class="title">Gráfico de Vendas</div>
+    <canvas id="grafico"></canvas>
+</div>
+
+<script>
+const canvas = document.getElementById("grafico");
+const ctx = canvas.getContext("2d");
+
+canvas.width = 750;
+canvas.height = 400;
+
+const dados = [80, 120, 90, 170, 140, 220, 190];
+const labels = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul"];
+
+const largura = canvas.width;
+const altura = canvas.height;
+
+const padding = 50;
+const espacamento = (largura - padding * 2) / (dados.length - 1);
+
+const maxValor = Math.max(...dados);
+
+// FUNDO
+ctx.fillStyle = "#111827";
+ctx.fillRect(0,0,largura,altura);
+
+// LINHAS DO GRID
+ctx.strokeStyle = "rgba(255,255,255,0.1)";
+ctx.lineWidth = 1;
+
+for(let i=0;i<5;i++){
+    let y = padding + ((altura - padding*2)/4)*i;
+
+    ctx.beginPath();
+    ctx.moveTo(padding,y);
+    ctx.lineTo(largura-padding,y);
+    ctx.stroke();
+}
+
+// EIXO X
+ctx.fillStyle = "white";
+ctx.font = "14px Arial";
+
+labels.forEach((label,index)=>{
+    let x = padding + espacamento * index;
+    ctx.fillText(label, x - 10, altura - 15);
+});
+
+// LINHA
+ctx.beginPath();
+ctx.strokeStyle = "#ff4d8d";
+ctx.lineWidth = 4;
+
+dados.forEach((valor,index)=>{
+
+    let x = padding + espacamento * index;
+
+    let y = altura - padding - (valor/maxValor)*(altura-padding*2);
+
+    if(index === 0){
+        ctx.moveTo(x,y);
+    }else{
+        ctx.lineTo(x,y);
+    }
+});
+
+ctx.stroke();
+
+// BOLINHAS
+dados.forEach((valor,index)=>{
+
+    let x = padding + espacamento * index;
+
+    let y = altura - padding - (valor/maxValor)*(altura-padding*2);
+
+    ctx.beginPath();
+    ctx.arc(x,y,6,0,Math.PI*2);
+    ctx.fillStyle = "#ff4d8d";
+    ctx.fill();
+
+    // valor
+    ctx.fillStyle = "white";
+    ctx.fillText(valor, x - 10, y - 15);
+});
+</script>
+
+</body>
+</html>

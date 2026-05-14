@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pink AI Client</title>
+<link rel="stylesheet" href="style.css"></link>
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+        LankasAI
+    </div>
+
+    <div class="menu">
+        <a href="index.html"><button>Dashboard</button></a>
+        <a href="analises.html"><button>Análises</button></a>
+        <a href="clientes.html"><button>Clientes</button></a>
+        <a href="relatorios.html"><button>Relatórios</button></a>
+        <a href="ia-insights.html"><button>IA Insights</button></a>
+        <a href="configuracoes.html"><button>Configurações</button></a>
+    </div>
+
+</aside>
+
+<!-- MAIN -->
+
+<main class="main">
+
+    <div class="topbar">
+
+        <div class="title">
+            <h1>Gestão de Clientes</h1>
+            <p>Centralize e gerencie as informações de seus clientes para insights mais profundos</p>
+        </div>
+
+    </div>
+
+    <!-- GRID -->
+
+    <section class="grid">
+        <div class="panel">
+            <h2>Visulização Geral dos Clientes</h2>
+            <table id="tabelaClientes">
+
+                <thead>
+                    <tr>
+                        <th class="th">Nome</th>
+                        <th class="th">Email</th>
+                        <th class="th">Fidelidade</th>
+                        <th class="th">Total Gasto</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                </tbody>
+
+            </table>
+        </div>
+
+        <div class="panel">
+        <!-- FORMULÁRIO -->
+            <form id="clienteForm">
+                <h2>Formulário de Novo Cliente</h2>
+                <div>
+                    <input 
+                    type="text" 
+                    id="nome" 
+                    placeholder="Nome Completo"
+                    required
+                    >
+                </div>
+
+                <div>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        placeholder="E-mail Comercial"
+                        required
+                        >
+                </div>
+
+                <div>
+                    <input 
+                        type="number" 
+                        id="totalGasto" 
+                        placeholder="Valor da compra"
+                        required
+                        >
+                </div>
+
+                <div>
+                    <button type="submit">
+                        Salvar e Adicionar
+                    </button>
+                </div>
+                    <div class="ai-box">
+
+                        <h3>IA Estratégica</h3>
+
+                        <p id="iaText">
+                            Nenhuma análise feita ainda.
+                        </p>
+
+                    </div>
+            </form>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pink AI Dashboard</title>
+<link rel="stylesheet" href="style.css"></link>
+<script src="script.js"></script>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+        LankasAI
+    </div>
+
+    <div class="menu">
+        <a href="index.html"><button>Dashboard</button></a>
+        <a href="analises.html"><button>Análises</button></a>
+        <a href="clientes.html"><button>Clientes</button></a>
+        <a href="relatorios.html"><button>Relatórios</button></a>
+        <a href="ia-insights.html"><button>IA Insights</button></a>
+        <a href="configuracoes.html"><button>Configurações</button></a>
+    </div>
+
+</aside>
+
+<!-- MAIN -->
+
+<main class="main">
+
+    <div class="topbar">
+
+        <div class="title">
+            <h1>Dashboard Inteligente</h1>
+            <p>Análise automática de dados com IA</p>
+        </div>
+    <form id="uploadForm" onsubmit="event.preventDefault(); document.getElementById('fileInput').click();">
+    <input type="file" id="fileInput" style="display:none;" onchange="handleFile(event)">
+        <button class="upload-box">
+            Upload de Dados
+        </button>
+    </form>
+
+    </div>
+
+    <!-- CARDS -->
+
+    <section class="cards">
+
+        <div class="card">
+            <h3>Faturamento</h3>
+            <div class="number" id="faturamento">R$ 0</div>
+            <p>Total calculado automaticamente</p>
+        </div>
+
+        <div class="card">
+            <h3>Vendas</h3>
+            <div class="number" id="vendas">0</div>
+            <p>Quantidade de vendas</p>
+        </div>
+
+        <div class="card">
+            <h3>Média</h3>
+            <div class="number" id="media">R$ 0</div>
+            <p>Ticket médio</p>
+        </div>
+
+        <div class="card">
+            <h3>Insight IA</h3>
+            <div class="number" id="crescimento">0%</div>
+            <p>Estimativa de crescimento</p>
+        </div>
+
+    </section>
+
+    <!-- GRID -->
+
+    <section class="grid">
+
+        <!-- ANALISADOR -->
+
+        <div class="panel">
+
+            <h2>Inserir Dados</h2>
+
+            <textarea id="dados" placeholder="Cole os valores aqui separados por vírgula...
+
+Exemplo:
+1200,900,1500,3000,800"></textarea>
+
+            <button class="analyze-btn" onclick="analisar()">
+                Analisar Dados
+            </button>
+
+            <div class="result" id="resultado">
+
+                <h2>Resumo Inteligente</h2>
+
+                <p>
+                    A IA irá resumir automaticamente os dados enviados.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- IA -->
+
+        <div class="panel">
+
+            <h2>Performance</h2>
+
+            <div class="chart" id="chart"></div>
+
+            <div class="ai-box">
+
+                <h3>IA Estratégica</h3>
+
+                <p id="iaText">
+                    Nenhuma análise feita ainda.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>
